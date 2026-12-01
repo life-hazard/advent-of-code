@@ -1,8 +1,7 @@
 from collections import defaultdict
-from typing import Callable
 
 def get_ids_map() -> dict[str, int]:
-    ids_file_path = ".\\input"
+    ids_file_path = "inputs/day-1-input"
     id_to_count_map = defaultdict(int)
     with open(ids_file_path, 'r') as ids_file:
         for line in ids_file.readlines():
