@@ -1,26 +1,35 @@
 from collections import defaultdict
+from typing import Callable
 
-ids_file_path = ".\\input"
+def get_ids_map() -> dict[str, int]:
+    ids_file_path = ".\\input"
+    id_to_count_map = defaultdict(int)
+    with open(ids_file_path, 'r') as ids_file:
+        for line in ids_file.readlines():
+            line = line[:-1]
+            if line in id_to_count_map:
+                id_to_count_map[line] += 1
+            else:
+                id_to_count_map[line] = 1
 
-id_to_count_map = defaultdict(int)
+    return id_to_count_map
 
-with open(ids_file_path, 'r') as ids_file:
-    for line in ids_file.readlines():
-        line = line[:-1]
-        if line in id_to_count_map:
-            id_to_count_map[line] += 1
-        else:
-            id_to_count_map[line] = 1
+def get_repeating_ids(id_to_count_map: dict, *, is_max: bool) -> int:
+    sorted_map = dict(sorted(id_to_count_map.items(), key=lambda item: item[1]))
+    repeats = max(sorted_map.values()) if is_max else min(sorted_map.values())
+    next_repeats = repeats - 1 if is_max else repeats + 1
+    repeated_pairs = {key: value for key, value in sorted_map.items() if value == repeats}
 
+    if len(repeated_pairs) < 3:
+        repeated_pairs.update({key: value for key, value in sorted_map.items() if value == next_repeats})
 
-sorted_map = dict(sorted(id_to_count_map.items(), key=lambda item: item[1]))
-max_repeats = max(sorted_map.values())
-most_repeated = {key: value for key, value in sorted_map.items() if value==max_repeats}
-if len(most_repeated) < 3:
-    most_repeated.update({key: value for key, value in sorted_map.items() if value == max_repeats - 1})
+    ids_multiplication_value = 1
+    for key in repeated_pairs.keys():
+        ids_multiplication_value *= int(key)
 
-ids_multiplication_value = 1
-for key in most_repeated.keys():
-    ids_multiplication_value *= int(key)
+    return ids_multiplication_value
 
-print(ids_multiplication_value)
+ids_to_count_map = get_ids_map()
+
+print(get_repeating_ids(ids_to_count_map, is_max=True))
+print(get_repeating_ids(ids_to_count_map, is_max=False))
