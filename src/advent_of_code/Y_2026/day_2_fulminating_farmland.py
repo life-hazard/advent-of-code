@@ -25,7 +25,7 @@ def travel(path_to_travel: list[str]):
 
 
 def create_longest_route(program: list[str]):
-    reversed_sequence = list(reversed("oygbvr"))
+    reversed_sequence = list(reversed("oygbvr"))    # 'r' moved by hand, because it's a starting point
     sequence_cycle = cycle(reversed_sequence)
 
     new_program = []
