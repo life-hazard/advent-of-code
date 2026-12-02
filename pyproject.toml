@@ -1,6 +1,0 @@
-[project]
-name = "advent-of-code"
-version = "0.1.0"
-dependencies = [
-    "pytest>=8.4.2",
-]
