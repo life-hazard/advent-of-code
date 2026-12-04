@@ -22,14 +22,10 @@ def get_repeating_ids(id_to_count_map: dict, *, is_max: bool) -> int:
     sorted_map = dict(sorted(id_to_count_map.items(), key=lambda item: item[1]))
     repeats = max(sorted_map.values()) if is_max else min(sorted_map.values())
     next_repeats = repeats - 1 if is_max else repeats + 1
-    repeated_pairs = {
-        key: value for key, value in sorted_map.items() if value == repeats
-    }
+    repeated_pairs = {key: value for key, value in sorted_map.items() if value == repeats}
 
     if len(repeated_pairs) < 3:
-        repeated_pairs.update(
-            {key: value for key, value in sorted_map.items() if value == next_repeats}
-        )
+        repeated_pairs.update({key: value for key, value in sorted_map.items() if value == next_repeats})
 
     ids_multiplication_value = 1
     for key in repeated_pairs:

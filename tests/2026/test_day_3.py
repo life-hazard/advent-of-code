@@ -165,10 +165,5 @@ def test_number_of_tree_squares_on_a_map(forest_map, expected_number_of_squares)
         ],
     ),
 )
-def test_number_of_tree_squares_on_a_map_any_rotation(
-    forest_map, expected_number_of_squares
-):
-    assert (
-        number_of_tree_squares_on_a_map_any_rotation(forest_map)
-        == expected_number_of_squares
-    )
+def test_number_of_tree_squares_on_a_map_any_rotation(forest_map, expected_number_of_squares):
+    assert number_of_tree_squares_on_a_map_any_rotation(forest_map) == expected_number_of_squares
