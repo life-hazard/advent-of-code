@@ -1,6 +1,9 @@
 import pytest
 
-from advent_of_code.Y_2026.day_3_foggy_forest import number_of_tree_squares_on_a_map
+from advent_of_code.Y_2026.day_3_foggy_forest import (
+    number_of_tree_squares_on_a_map,
+    number_of_tree_squares_on_a_map_any_rotation,
+)
 
 
 @pytest.mark.parametrize(
@@ -83,3 +86,89 @@ from advent_of_code.Y_2026.day_3_foggy_forest import number_of_tree_squares_on_a
 )
 def test_number_of_tree_squares_on_a_map(forest_map, expected_number_of_squares):
     assert number_of_tree_squares_on_a_map(forest_map) == expected_number_of_squares
+
+
+@pytest.mark.parametrize(
+    "forest_map, expected_number_of_squares",
+    (
+        [
+            """#...#
+.....
+.....
+.....
+#...#""",
+            1,
+        ],
+        [
+            """.#...
+....#
+.....
+#....
+...#.""",
+            1,
+        ],
+        [
+            """..#..
+.....
+#...#
+.....
+..#..""",
+            1,
+        ],
+        [
+            """....#..
+.......
+#......
+.......
+......#
+.......
+..#....""",
+            1,
+        ],
+        [
+            """#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#""",
+            6,
+        ],
+        [
+            """..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..""",
+            6,
+        ],
+        [
+            """#.###
+.##.#
+##.##
+.#.#.
+.##.#""",
+            5,
+        ],
+        [
+            """#######
+#######
+#######
+#######
+#######
+#######
+#######""",
+            196,
+        ],
+    ),
+)
+def test_number_of_tree_squares_on_a_map_any_rotation(
+    forest_map, expected_number_of_squares
+):
+    assert (
+        number_of_tree_squares_on_a_map_any_rotation(forest_map)
+        == expected_number_of_squares
+    )
