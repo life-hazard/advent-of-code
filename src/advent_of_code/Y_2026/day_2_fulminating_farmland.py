@@ -12,7 +12,7 @@ def get_waypoints_sequence_to_travel() -> list[str]:
         return list(sequence_as_str[0])
 
 
-def travel(path_to_travel: list[str]):
+def travel(path_to_travel: list[str]) -> int:
     waypoint_sequence_cycle = cycle(SEQUENCE)
     path_to_travel = list(path_to_travel)
     road_traveled = 0
@@ -24,11 +24,11 @@ def travel(path_to_travel: list[str]):
     return road_traveled
 
 
-def create_longest_route(program: list[str]):
+def create_longest_route(program: list[str]) -> list[str]:
     reversed_sequence = list(reversed("oygbvr"))  # 'r' moved by hand, because it's a starting point
     sequence_cycle = cycle(reversed_sequence)
 
-    new_program = []
+    new_program: list[str] = []
     while len(program) > len(new_program):
         current_furthest_waypoint = next(sequence_cycle)
         for waypoint in program:
@@ -38,7 +38,7 @@ def create_longest_route(program: list[str]):
     return new_program
 
 
-def travel_longest(program: list[str]):
+def travel_longest(program: list[str]) -> int:
     longest_route = create_longest_route(program)
     return travel(longest_route)
 

@@ -6,7 +6,7 @@ _INPUT_DIR = Path(__file__).parent / "inputs"
 
 def get_ids_map() -> dict[str, int]:
     ids_file_path = _INPUT_DIR / "day-1-input"
-    id_to_count_map = defaultdict(int)
+    id_to_count_map: dict[str, int] = defaultdict(int)
     with open(ids_file_path, "r") as ids_file:
         for line in ids_file:
             line = line[:-1]
@@ -18,7 +18,7 @@ def get_ids_map() -> dict[str, int]:
     return id_to_count_map
 
 
-def get_repeating_ids(id_to_count_map: dict, *, is_max: bool) -> int:
+def get_repeating_ids(id_to_count_map: dict[str, int], *, is_max: bool) -> int:
     sorted_map = dict(sorted(id_to_count_map.items(), key=lambda item: item[1]))
     repeats = max(sorted_map.values()) if is_max else min(sorted_map.values())
     next_repeats = repeats - 1 if is_max else repeats + 1

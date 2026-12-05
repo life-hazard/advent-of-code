@@ -23,28 +23,28 @@ def get_trees_coordinates(forest_map: list[list[str]]) -> list[tuple[int, int]]:
 
 
 def find_coordinates_that_match_first_pair(
-    tree_A: list[int], tree_B: list[int], tree_coordinates: list[list[int]]
+    tree_a: tuple[int, int], tree_b: tuple[int, int], tree_coordinates: list[tuple[int, int]]
 ) -> bool:
-    distance_from_the_next_tree = tree_B[1] - tree_A[1]
+    distance_from_the_next_tree = tree_b[1] - tree_a[1]
 
-    tree_candidates = [tree_A, tree_B]
+    tree_candidates = [tree_a, tree_b]
     for tree_candidate in tree_coordinates:
-        if tree_candidate[0] < tree_B[0]:
+        if tree_candidate[0] < tree_b[0]:
             continue
         # candidate for C
         if (
-            tree_candidate[0] == tree_A[0] + distance_from_the_next_tree
-            and tree_candidate[0] == tree_B[0] + distance_from_the_next_tree
-            and tree_candidate[1] == tree_A[1]
-            and tree_candidate[1] == tree_B[1] - distance_from_the_next_tree
+            tree_candidate[0] == tree_a[0] + distance_from_the_next_tree
+            and tree_candidate[0] == tree_b[0] + distance_from_the_next_tree
+            and tree_candidate[1] == tree_a[1]
+            and tree_candidate[1] == tree_b[1] - distance_from_the_next_tree
         ):
             tree_candidates.append(tree_candidate)
         # candidate for D
         if (
-            tree_candidate[0] == tree_A[0] + distance_from_the_next_tree
-            and tree_candidate[0] == tree_B[0] + distance_from_the_next_tree
-            and tree_candidate[1] == tree_B[1]
-            and tree_candidate[1] == tree_A[1] + distance_from_the_next_tree
+            tree_candidate[0] == tree_a[0] + distance_from_the_next_tree
+            and tree_candidate[0] == tree_b[0] + distance_from_the_next_tree
+            and tree_candidate[1] == tree_b[1]
+            and tree_candidate[1] == tree_a[1] + distance_from_the_next_tree
         ):
             tree_candidates.append(tree_candidate)
     unique_coordinates = {tuple(candidate) for candidate in tree_candidates}
@@ -65,15 +65,7 @@ def number_of_tree_squares_on_a_map(forest_map: str) -> int:
                 tree_b = trees_in_row[tree_b_index]
                 if find_coordinates_that_match_first_pair(tree_a, tree_b, tree_coordinates[row_number:]):
                     possible_squares += 1
-    print(f"{possible_squares} trees squared on a map")
     return possible_squares
-
-
-forest_map_ = get_input()
-number_of_tree_squares_on_a_map(forest_map_)
-
-
-## === PART 2 ===
 
 
 def get_vector(point_a: tuple[int, int], point_b: tuple[int, int]) -> tuple[int, int]:
@@ -83,17 +75,17 @@ def get_vector(point_a: tuple[int, int], point_b: tuple[int, int]) -> tuple[int,
     return vector_x, vector_y
 
 
-def flip_vector_90_degrees(vector):
+def flip_vector_90_degrees(vector: tuple[int, int]) -> tuple[int, int]:
     return -(vector[1]), (vector[0])
 
 
-def apply_vector_to_find_new_point(point_a, vector):
+def apply_vector_to_find_new_point(point_a: tuple[int, int], vector: tuple[int, int]) -> tuple[int, int]:
     new_a = point_a[0] + vector[0]
     new_b = point_a[1] + vector[1]
     return new_a, new_b
 
 
-def construct_function_going_through_two_points(point_a: tuple[int, int], point_b: tuple[int, int]):
+def construct_function_going_through_two_points(point_a: tuple[int, int], point_b: tuple[int, int]) -> tuple[Rational, Rational]:
     x1, y1 = point_a
     x2, y2 = point_b
     solved_unknowns = solve([a * x1 + b - y1, a * x2 + b - y2], [a, b])
@@ -101,7 +93,7 @@ def construct_function_going_through_two_points(point_a: tuple[int, int], point_
     return solved_unknowns[a], solved_unknowns[b]
 
 
-def construct_perpendicular_function(original_function_parameters_a_b):
+def construct_perpendicular_function(original_function_parameters_a_b: tuple[Rational, Rational]) -> tuple[Rational, Rational]:
     original_a, original_b = original_function_parameters_a_b[0], original_function_parameters_a_b[1]
     perpendicular_a = Rational(-1 / original_a)
     return perpendicular_a, original_b
@@ -118,7 +110,7 @@ def find_square_for_given_coordinates(point_a: tuple[int, int], point_b: tuple[i
     return points
 
 
-def number_of_tree_squares_on_a_map_any_rotation(forest_map):
+def number_of_tree_squares_on_a_map_any_rotation(forest_map: str) -> int:
     forest_map_as_grid = [list(row) for row in forest_map.split("\n")]
     all_trees = get_trees_coordinates(forest_map_as_grid)
 
@@ -126,7 +118,7 @@ def number_of_tree_squares_on_a_map_any_rotation(forest_map):
 
     for tree_a_index, tree_a in enumerate(all_trees):
         for tree_b in all_trees[tree_a_index + 1 :]:
-            square_coordinates = find_square_for_given_coordinates(tuple(tree_a), tuple(tree_b))
+            square_coordinates = find_square_for_given_coordinates(tree_a, tree_b)
 
             if all(tree in all_trees for tree in square_coordinates):
                 unique_squares.add(tuple(sorted(square_coordinates)))
@@ -134,9 +126,10 @@ def number_of_tree_squares_on_a_map_any_rotation(forest_map):
     return len(list(unique_squares))
 
 
-def run_on_real_input() -> None:
-    print(number_of_tree_squares_on_a_map_any_rotation(get_input()))
+def __main__() -> None:
+    forest_map = get_input()
 
+    print(f'PART 1: {number_of_tree_squares_on_a_map(forest_map)}')
+    print(f'PART 2: {number_of_tree_squares_on_a_map_any_rotation(forest_map)}')
 
-# print("PART 2 ANSWER: ")
-# run_on_real_input()
+__main__()
